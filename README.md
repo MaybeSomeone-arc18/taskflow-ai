@@ -124,7 +124,7 @@ All paths below are under `/api/v1`. Protected routes use `Authorization: Bearer
 
 | Area | Routes |
 | --- | --- |
-| Auth | `POST /auth/register`, `/auth/login`, `/auth/google`, `/auth/guest`; `GET /auth/me` |
+| Auth | `POST /auth/register`, `/auth/login`, `/auth/google`, `/auth/guest`, `/auth/logout`; `GET /auth/me` |
 | Projects | `GET/POST /projects`; `GET/PATCH/DELETE /projects/:id` |
 | Sharing | `POST /projects/:id/invite`; `POST /projects/join/:token`; `GET /projects/:id/members`; `DELETE /projects/:id/members/:userId`; `POST /projects/:id/leave` |
 | Tasks | `GET/POST /tasks`; `GET/PATCH/DELETE /tasks/:id`; `POST /tasks/import-ai`; `GET /projects/:projectId/tasks` |
