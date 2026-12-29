@@ -1,0 +1,26 @@
+name: Keep Render backend warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ping the backend health endpoint
+        run: |
+          url="https://taskflow-ai-41n5.onrender.com/health"
+          for attempt in 1 2 3 4; do
+            code=$(curl -sS -o /dev/null -m 90 -w "%{http_code}" "$url" || echo "000")
+            echo "attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "backend is awake"
+              exit 0
+            fi
+            sleep 20
+          done
+          echo "backend did not return 200 after 4 attempts"
+          exit 1
